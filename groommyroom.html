@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>groommyroom.store — Curated Room Decor &amp; Architectural Lighting</title>
+    <meta
+      name="description"
+      content="Curated minimalist room decor, architectural lighting, linen bedsheets, and trending objects priced in INR."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background-color: #f7f7f5;
+        color: #141413;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-display {
+        font-family: "Outfit", system-ui, sans-serif;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body class="bg-[#F7F7F5] text-[#141413] antialiased min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-[#F7F7F5]/95 backdrop-blur-sm border-b border-[#E4E4E0]">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
+        <button
+          type="button"
+          onclick="navigateStore()"
+          class="font-display text-lg sm:text-xl font-semibold tracking-tight text-[#141413] whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          groommyroom.store
+        </button>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#52524E]">
+          <button
+            type="button"
+            onclick="navigateStore('All')"
+            class="hover:text-[#141413] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Catalog
+          </button>
+          <button
+            type="button"
+            onclick="navigateStore('Lighting')"
+            class="hover:text-[#141413] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Lighting
+          </button>
+          <button
+            type="button"
+            onclick="navigateStore('Bedsheets')"
+            class="hover:text-[#141413] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Bedsheets
+          </button>
+          <button
+            type="button"
+            onclick="navigateStore('Trending Products')"
+            class="hover:text-[#141413] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Trending Products
+          </button>
+          <button
+            type="button"
+            onclick="navigateAdmin()"
+            class="hover:text-[#141413] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Admin
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-4 shrink-0">
+          <button
+            type="button"
+            onclick="navigateAdmin()"
+            class="md:hidden text-xs font-medium text-[#52524E] hover:text-[#141413] whitespace-nowrap cursor-pointer"
+          >
+            Admin
+          </button>
+          <button
+            type="button"
+            onclick="openCart()"
+            class="inline-flex items-center gap-2 px-4 py-2 bg-[#141413] text-[#F7F7F5] text-sm font-medium rounded-md hover:bg-[#2C2C2A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span>Bag</span>
+            <span id="header-cart-count" class="tabular-nums text-xs opacity-90">(0)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <!-- Storefront View -->
+      <div id="store-view">
+        <!-- Hero -->
+        <section class="border-b border-[#E4E4E0] bg-[#F7F7F5]">
+          <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-12 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+              <div class="lg:col-span-6 flex flex-col justify-between py-2">
+                <div>
+                  <p class="text-xs font-medium tracking-[0.14em] uppercase text-[#6B6B66] mb-4">
+                    groommyroom.store · Architectural Interiors
+                  </p>
+                  <h1 class="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-semibold leading-[1.08] tracking-tight text-[#141413] max-w-xl">
+                    Quiet objects and warm light for considered rooms.
+                  </h1>
+                  <p class="mt-6 text-base sm:text-lg text-[#52524E] leading-relaxed max-w-lg">
+                    Curated architectural lighting, stone-washed Belgian flax bedsheets, and
+                    trending sculptural pieces—priced transparently in INR and dispatched across India.
+                  </p>
+                </div>
+                <div class="mt-10 flex flex-wrap items-center gap-6">
+                  <button
+                    type="button"
+                    onclick="scrollToCatalog()"
+                    class="inline-flex items-center gap-2 px-6 py-3 bg-[#141413] text-[#F7F7F5] text-sm font-medium rounded-md hover:bg-[#2C2C2A] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    Explore Collection &rarr;
+                  </button>
+                  <button
+                    type="button"
+                    onclick="navigateStore('Lighting')"
+                    class="text-sm font-medium text-[#141413] hover:underline underline-offset-4 whitespace-nowrap cursor-pointer py-2"
+                  >
+                    Shop Architectural Lighting
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                <div class="aspect-[4/3] lg:h-full w-full overflow-hidden rounded-lg bg-[#EFEFED] border border-[#E4E4E0]">
+                  <img
+                    id="hero-image"
+                    alt="Curated minimalist bedroom decor"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section id="catalog" class="max-w-[1280px] mx-auto px-4 sm:px-8 py-14 lg:py-20">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E4E4E0]">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#141413]">
+                Curated Objects
+              </h2>
+              <p id="catalog-count" class="mt-1.5 text-sm text-[#6B6B66]">6 pieces available</p>
+            </div>
+
+            <div class="relative w-full md:w-80">
+              <input
+                id="search-input"
+                type="search"
+                oninput="handleSearch(this.value)"
+                placeholder="Search lamps, bedsheets, trending decor..."
+                aria-label="Search room decor catalog"
+                class="w-full px-4 py-2.5 bg-white border border-[#E4E4E0] rounded-md text-sm text-[#141413] placeholder:text-[#8A8A84] focus:outline-none focus:border-[#141413]"
+              />
+            </div>
+          </div>
+
+          <div id="category-tabs" class="mt-6 flex items-center gap-2 overflow-x-auto pb-2"></div>
+          <div id="product-grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10"></div>
+        </section>
+      </div>
+
+      <!-- Admin View -->
+      <div id="admin-view" class="hidden"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#E4E4E0] bg-white">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div>
+          <span class="font-display text-base font-semibold text-[#141413]">groommyroom.store</span>
+          <p class="mt-1.5 text-xs text-[#6B6B66] max-w-sm leading-relaxed">
+            Architectural lighting, natural linen bedding, and curated objects for Indian homes. All prices inclusive of GST.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-sm text-[#52524E]">
+          <button type="button" onclick="navigateStore('All')" class="hover:text-[#141413] hover:underline underline-offset-4 cursor-pointer">
+            All
+          </button>
+          <button type="button" onclick="navigateStore('Lighting')" class="hover:text-[#141413] hover:underline underline-offset-4 cursor-pointer">
+            Lighting
+          </button>
+          <button type="button" onclick="navigateStore('Bedsheets')" class="hover:text-[#141413] hover:underline underline-offset-4 cursor-pointer">
+            Bedsheets
+          </button>
+          <button type="button" onclick="navigateStore('Trending Products')" class="hover:text-[#141413] hover:underline underline-offset-4 cursor-pointer">
+            Trending Products
+          </button>
+          <button type="button" onclick="navigateAdmin()" class="font-medium text-[#141413] hover:underline underline-offset-4 cursor-pointer">
+            Admin
+          </button>
+        </div>
+      </div>
+      <div class="border-t border-[#F0F0EC]">
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#8A8A84]">
+          <span>&copy; 2026 groommyroom.store</span>
+          <span>Direct WhatsApp Checkout · Pan-India Dispatch</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div
+      id="product-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#141413]/45 backdrop-blur-[2px]"
+      onclick="closeProductModal()"
+    >
+      <div
+        id="product-modal-body"
+        class="relative w-full max-w-4xl bg-[#F7F7F5] border border-[#E4E4E0] rounded-lg overflow-hidden shadow-xl max-h-[90vh] overflow-y-auto"
+        onclick="event.stopPropagation()"
+      ></div>
+    </div>
+
+    <!-- Slide-out Cart Drawer -->
+    <div
+      id="cart-drawer"
+      class="hidden fixed inset-0 z-50 flex justify-end bg-[#141413]/45 backdrop-blur-[2px]"
+      onclick="closeCart()"
+    >
+      <div
+        id="cart-drawer-panel"
+        class="relative w-full max-w-md bg-[#F7F7F5] h-full flex flex-col border-l border-[#E4E4E0] shadow-2xl"
+        onclick="event.stopPropagation()"
+      ></div>
+    </div>
+
+    <!-- Admin Product Form Modal -->
+    <div
+      id="admin-product-modal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141413]/45 backdrop-blur-[2px]"
+      onclick="closeAdminProductModal()"
+    >
+      <div
+        id="admin-product-modal-body"
+        class="w-full max-w-2xl bg-white border border-[#E4E4E0] rounded-lg shadow-xl max-h-[92vh] overflow-y-auto"
+        onclick="event.stopPropagation()"
+      ></div>
+    </div>
+
+    <script>
+      const CATEGORIES = ['Lighting', 'Bedsheets', 'Trending Products'];
+      const FILTER_OPTIONS = ['All', ...CATEGORIES];
+      const STORAGE_KEYS = {
+        products: 'groommyroom_html_products_v1',
+        settings: 'groommyroom_html_settings_v1',
+        cart: 'groommyroom_html_cart_v1',
+        adminAuth: 'groommyroom_html_admin_auth_v1',
+      };
+      const DEFAULT_WHATSAPP = '917018978348';
+
+      // Clean architectural SVG placeholders as Data URIs so the standalone HTML works immediately offline
+      function makeStudioArt(label, bg1, bg2, shape) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#g)"/>
+          <rect x="0" y="450" width="800" height="150" fill="#E6E5E0"/>
+          ${shape}
+          <text x="40" y="555" font-family="sans-serif" font-size="18" fill="#6B6B66" letter-spacing="2">${label.toUpperCase()}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      const DEFAULT_PRODUCTS = [
+        {
+          id: 'gmr-aether-dome-lamp',
+          name: 'Aether Travertine Dome Lamp',
+          price: 6499,
+          category: 'Lighting',
+          image: makeStudioArt(
+            'Aether Travertine Dome Lamp',
+            '#EFEFED',
+            '#DFDDD6',
+            '<rect x="345" y="310" width="110" height="140" rx="4" fill="#D2CEC4"/><path d="M250 310 C250 180, 550 180, 550 310 Z" fill="#FAF8F3" stroke="#DEDAD0" stroke-width="2"/>'
+          ),
+          description:
+            'An architectural bedside and console lamp uniting a solid honed travertine cylinder base with a hand-blown frosted opal glass dome. Casts a warm 2700K ambient glow.',
+          dimensions: '26 cm H × 24 cm Ø · 1.8 m braided linen cord',
+          material: 'Honed Italian Travertine & Frosted Opal Glass',
+          inStock: true,
+        },
+        {
+          id: 'gmr-sora-linen-bedsheet',
+          name: 'Sora Belgian Flax Linen Bedsheet Set',
+          price: 5799,
+          category: 'Bedsheets',
+          image: makeStudioArt(
+            'Sora Belgian Flax Linen Bedsheet Set',
+            '#F3F2EE',
+            '#E3E1DA',
+            '<rect x="160" y="250" width="480" height="200" rx="6" fill="#C4B6A2"/><rect x="180" y="270" width="440" height="165" rx="4" fill="#EAE6DC"/><rect x="200" y="210" width="180" height="70" rx="6" fill="#F5F3EE"/><rect x="420" y="210" width="180" height="70" rx="6" fill="#F5F3EE"/>'
+          ),
+          description:
+            'Stone-washed 175 GSM European flax linen sheet set in raw oatmeal. Breathable, thermoregulating, and pre-softened for an effortless matte drape.',
+          dimensions: 'King Flat & Fitted (274 × 274 cm) + 2 Pillowcases',
+          material: '100% OEKO-TEX Certified Belgian Flax Linen',
+          inStock: true,
+        },
+        {
+          id: 'gmr-kanso-fluted-vessel',
+          name: 'Kanso Fluted Stoneware Vessel',
+          price: 2899,
+          category: 'Trending Products',
+          image: makeStudioArt(
+            'Kanso Fluted Stoneware Vessel',
+            '#ECECE8',
+            '#DDDCD6',
+            '<rect x="330" y="150" width="140" height="300" rx="22" fill="#F7F5F0" stroke="#D5D2CA" stroke-width="2"/><line x1="360" y1="175" x2="360" y2="435" stroke="#DDDAD2" stroke-width="3"/><line x1="400" y1="175" x2="400" y2="435" stroke="#DDDAD2" stroke-width="3"/><line x1="440" y1="175" x2="440" y2="435" stroke="#DDDAD2" stroke-width="3"/>'
+          ),
+          description:
+            'Wheel-thrown high-fired stoneware vessel finished in a speckled chalk mineral glaze with crisp hand-carved vertical fluting.',
+          dimensions: '28 cm H × 13.5 cm Ø · Weight 1.4 kg',
+          material: 'High-Fired Speckled Stoneware Clay',
+          inStock: true,
+        },
+        {
+          id: 'gmr-solis-brass-sconce',
+          name: 'Solis Brushed Brass Linear Sconce',
+          price: 7299,
+          category: 'Lighting',
+          image: makeStudioArt(
+            'Solis Brushed Brass Linear Sconce',
+            '#EAEAE6',
+            '#DCDCD6',
+            '<rect x="378" y="120" width="44" height="310" rx="4" fill="#B59B62"/><rect x="386" y="150" width="28" height="250" rx="14" fill="#FAF6EB" stroke="#D9C79C" stroke-width="2"/>'
+          ),
+          description:
+            'Hardwired architectural wall sconce pairing fluted borosilicate glass with a satin-brushed solid brass backplate.',
+          dimensions: '42 cm H × 8 cm W × 9 cm Projection',
+          material: 'Solid Brushed Brass & Ribbed Frosted Glass',
+          inStock: true,
+        },
+        {
+          id: 'gmr-monolith-travertine-tray',
+          name: 'Monolith Carved Travertine Catchall',
+          price: 2199,
+          category: 'Trending Products',
+          image: makeStudioArt(
+            'Monolith Carved Travertine Catchall',
+            '#EFECE6',
+            '#E0DCD3',
+            '<ellipse cx="400" cy="390" rx="170" ry="55" fill="#D5CFC3"/><ellipse cx="400" cy="380" rx="135" ry="36" fill="#C4BDB0"/>'
+          ),
+          description:
+            'Carved from a single block of unsealed porous travertine, featuring a raw chiseled rim and recessed interior for bedside essentials.',
+          dimensions: '22 cm Ø × 5.5 cm H · Weight 1.9 kg',
+          material: 'Solid Unsealed Natural Travertine',
+          inStock: true,
+        },
+        {
+          id: 'gmr-nori-boucle-cushion',
+          name: 'Nori Raw Bouclé Lumbar Cushion',
+          price: 1899,
+          category: 'Trending Products',
+          image: makeStudioArt(
+            'Nori Raw Boucle Lumbar Cushion',
+            '#EDEDEA',
+            '#DFDFDA',
+            '<rect x="230" y="230" width="340" height="190" rx="18" fill="#B9B5AC" stroke="#9C988E" stroke-width="2"/><rect x="220" y="420" width="360" height="30" fill="#D8D4CA"/>'
+          ),
+          description:
+            'Heavy-gauge loopy wool-cotton bouclé weave in charcoal-oatmeal tones with a concealed brass zip and plush micro-down insert.',
+          dimensions: '35 × 55 cm · Includes Hypoallergenic Insert',
+          material: 'Hand-Loomed Wool & Cotton Bouclé Blend',
+          inStock: true,
+        },
+      ];
+
+      async function hashPassword(input) {
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode('gmr_salt_v1:' + input);
+          const digest = await window.crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, '0'))
+            .join('');
+        }
+        let h1 = 0xdeadbeef,
+          h2 = 0x41c6ce57;
+        const s = 'gmr_salt_v1:' + input;
+        for (let i = 0; i < s.length; i++) {
+          const ch = s.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        return (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatINR(amount) {
+        return new Intl.NumberFormat('en-IN', {
+          style: 'currency',
+          currency: 'INR',
+          maximumFractionDigits: 0,
+        }).format(Number(amount) || 0);
+      }
+
+      function sanitizePhone(raw) {
+        return String(raw || '').replace(/\D/g, '') || DEFAULT_WHATSAPP;
+      }
+
+      let state = {
+        products: [],
+        cart: [],
+        settings: { whatsappNumber: DEFAULT_WHATSAPP, adminPasswordHash: '' },
+        activeView: 'store',
+        isAdminAuth: sessionStorage.getItem(STORAGE_KEYS.adminAuth) === '1',
+        adminTab: 'products',
+        selectedCategory: 'All',
+        searchQuery: '',
+        modalProductId: null,
+        modalQty: 1,
+        confirmDeleteId: null,
+        editingProductId: null,
+        uploadedImageData: '',
+        checkoutUrl: '',
+        customer: { name: '', address: '', pincode: '', phone: '' },
+      };
+
+      async function initApp() {
+        try {
+          const rawProducts = localStorage.getItem(STORAGE_KEYS.products);
+          state.products = rawProducts ? JSON.parse(rawProducts) : [...DEFAULT_PRODUCTS];
+        } catch {
+          state.products = [...DEFAULT_PRODUCTS];
+        }
+        if (!Array.isArray(state.products) || state.products.length === 0) {
+          state.products = [...DEFAULT_PRODUCTS];
+        }
+
+        try {
+          const rawCart = localStorage.getItem(STORAGE_KEYS.cart);
+          state.cart = rawCart ? JSON.parse(rawCart) : [];
+        } catch {
+          state.cart = [];
+        }
+
+        const defaultHash = await hashPassword('admin123');
+        try {
+          const rawSettings = localStorage.getItem(STORAGE_KEYS.settings);
+          const parsed = rawSettings ? JSON.parse(rawSettings) : {};
+          state.settings = {
+            whatsappNumber: parsed.whatsappNumber || DEFAULT_WHATSAPP,
+            adminPasswordHash: parsed.adminPasswordHash || defaultHash,
+          };
+        } catch {
+          state.settings = { whatsappNumber: DEFAULT_WHATSAPP, adminPasswordHash: defaultHash };
+        }
+        saveSettings();
+
+        document.getElementById('hero-image').src =
+          (state.products.find((p) => p.category === 'Bedsheets') || state.products[0]).image;
+
+        renderAll();
+      }
+
+      function saveProducts() {
+        localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(state.products));
+      }
+      function saveCart() {
+        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
+      }
+      function saveSettings() {
+        localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
+      }
+
+      function navigateStore(category) {
+        state.activeView = 'store';
+        if (category) {
+          state.selectedCategory = category;
+          renderAll();
+          setTimeout(scrollToCatalog, 40);
+        } else {
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function scrollToCatalog() {
+        const el = document.getElementById('catalog');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function navigateAdmin() {
+        state.activeView = 'admin';
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function handleSearch(val) {
+        state.searchQuery = val;
+        renderCatalog();
+      }
+
+      function selectCategory(cat) {
+        state.selectedCategory = cat;
+        renderCatalog();
+      }
+
+      function addToCart(productId, qty = 1) {
+        const product = state.products.find((p) => p.id === productId);
+        if (!product || !product.inStock) return;
+        const existing = state.cart.find((c) => c.productId === productId);
+        if (existing) existing.quantity += qty;
+        else state.cart.push({ productId, quantity: qty });
+        saveCart();
+        updateHeaderBagCount();
+      }
+
+      function updateCartQty(productId, qty) {
+        if (qty <= 0) {
+          state.cart = state.cart.filter((c) => c.productId !== productId);
+        } else {
+          state.cart = state.cart.map((c) =>
+            c.productId === productId ? { ...c, quantity: qty } : c
+          );
+        }
+        state.checkoutUrl = '';
+        saveCart();
+        updateHeaderBagCount();
+        renderCartDrawer();
+      }
+
+      function updateHeaderBagCount() {
+        const count = state.cart.reduce((sum, item) => {
+          return state.products.some((p) => p.id === item.productId)
+            ? sum + item.quantity
+            : sum;
+        }, 0);
+        document.getElementById('header-cart-count').textContent = `(${count})`;
+      }
+
+      function renderAll() {
+        updateHeaderBagCount();
+        const storeEl = document.getElementById('store-view');
+        const adminEl = document.getElementById('admin-view');
+        if (state.activeView === 'store') {
+          storeEl.classList.remove('hidden');
+          adminEl.classList.add('hidden');
+          renderCatalog();
+        } else {
+          storeEl.classList.add('hidden');
+          adminEl.classList.remove('hidden');
+          renderAdmin();
+        }
+      }
+
+      function renderCatalog() {
+        const tabsEl = document.getElementById('category-tabs');
+        tabsEl.innerHTML = FILTER_OPTIONS.map((cat) => {
+          const active = state.selectedCategory === cat;
+          return `<button type="button" onclick="selectCategory('${escapeHtml(cat)}')"
+            class="px-4 py-2 text-sm font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer ${
+              active
+                ? 'bg-[#141413] text-[#F7F7F5]'
+                : 'bg-[#EFEFED] text-[#52524E] hover:bg-[#E4E4E0] hover:text-[#141413]'
+            }">${escapeHtml(cat)}</button>`;
+        }).join('');
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = state.products.filter((p) => {
+          const matchCat = state.selectedCategory === 'All' || p.category === state.selectedCategory;
+          const matchQ =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        document.getElementById('catalog-count').textContent = `${filtered.length} ${
+          filtered.length === 1 ? 'piece' : 'pieces'
+        } available`;
+
+        const gridEl = document.getElementById('product-grid');
+        if (filtered.length === 0) {
+          gridEl.className = 'mt-8';
+          gridEl.innerHTML = `
+            <div class="py-16 px-6 bg-white border border-[#E4E4E0] rounded-lg text-center">
+              <p class="font-display text-lg font-medium text-[#141413]">No matching pieces found</p>
+              <p class="mt-1.5 text-sm text-[#6B6B66]">Try clearing your search or switching back to All.</p>
+              <button type="button" onclick="state.searchQuery='';document.getElementById('search-input').value='';selectCategory('All')"
+                class="mt-5 px-4 py-2 bg-[#141413] text-[#F7F7F5] text-sm font-medium rounded-md cursor-pointer">Reset Filters</button>
+            </div>`;
+          return;
+        }
+
+        gridEl.className = 'mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10';
+        gridEl.innerHTML = filtered
+          .map(
+            (p) => `
+          <article class="group flex flex-col bg-white border border-[#E4E4E0] rounded-lg overflow-hidden transition-transform duration-200 hover:-translate-y-0.5">
+            <button type="button" onclick="openProductModal('${escapeHtml(p.id)}')" class="aspect-[4/3] w-full bg-[#EFEFED] overflow-hidden cursor-pointer">
+              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
+            </button>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-[#6B6B66]">
+                  <span class="uppercase tracking-wider">${escapeHtml(p.category)}</span>
+                  <span>·</span>
+                  <span>${p.inStock ? 'In Stock' : 'Out of Stock'}</span>
+                </div>
+                <button type="button" onclick="openProductModal('${escapeHtml(p.id)}')" class="mt-1.5 text-left block w-full cursor-pointer">
+                  <h3 class="font-display text-base font-semibold text-[#141413] group-hover:underline underline-offset-4 leading-snug">
+                    ${escapeHtml(p.name)}
+                  </h3>
+                </button>
+              </div>
+              <div class="pt-3 border-t border-[#F0F0EC] flex items-center justify-between gap-3">
+                <span class="text-[15px] font-medium text-[#141413] tabular-nums">${formatINR(p.price)}</span>
+                <button type="button" ${p.inStock ? '' : 'disabled'} onclick="quickAddToCart(this, '${escapeHtml(p.id)}')"
+                  class="px-3.5 py-2 text-xs font-medium rounded-md whitespace-nowrap ${
+                    p.inStock
+                      ? 'bg-[#141413] text-[#F7F7F5] hover:bg-[#2C2C2A] cursor-pointer'
+                      : 'bg-[#EFEFED] text-[#8A8A84] cursor-not-allowed'
+                  }">${p.inStock ? '+ Add to Cart' : 'Sold Out'}</button>
+              </div>
+            </div>
+          </article>`
+          )
+          .join('');
+      }
+
+      function quickAddToCart(btn, productId) {
+        addToCart(productId, 1);
+        btn.textContent = '✓ Added';
+        btn.classList.add('bg-[#2E4F3E]');
+        setTimeout(() => renderCatalog(), 900);
+      }
+
+      function openProductModal(productId) {
+        const p = state.products.find((item) => item.id === productId);
+        if (!p) return;
+        state.modalProductId = productId;
+        state.modalQty = 1;
+        renderProductModal();
+        document.getElementById('product-modal').classList.remove('hidden');
+      }
+
+      function closeProductModal() {
+        document.getElementById('product-modal').classList.add('hidden');
+      }
+
+      function renderProductModal() {
+        const p = state.products.find((item) => item.id === state.modalProductId);
+        if (!p) return;
+        document.getElementById('product-modal-body').innerHTML = `
+          <button type="button" onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-md bg-white border border-[#E4E4E0] text-[#141413] cursor-pointer">&times;</button>
+          <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
+            <div class="md:col-span-6 bg-[#EFEFED] border-b md:border-b-0 md:border-r border-[#E4E4E0]">
+              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="aspect-[4/3] md:h-full w-full object-cover" />
+            </div>
+            <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-white">
+              <div>
+                <div class="flex items-center gap-2 text-xs text-[#6B6B66]">
+                  <span class="uppercase tracking-wider">${escapeHtml(p.category)}</span>
+                  <span>·</span>
+                  <span>${p.inStock ? 'In Stock — Ready to Dispatch' : 'Currently Out of Stock'}</span>
+                </div>
+                <h2 class="mt-2 font-display text-2xl font-semibold text-[#141413]">${escapeHtml(p.name)}</h2>
+                <p class="mt-2 text-xl font-medium text-[#141413] tabular-nums">${formatINR(p.price)}</p>
+                <p class="mt-4 text-sm text-[#52524E] leading-relaxed">${escapeHtml(p.description)}</p>
+                <dl class="mt-6 border-t border-[#E4E4E0] divide-y divide-[#E4E4E0] text-sm">
+                  <div class="py-3 flex justify-between gap-4">
+                    <dt class="text-[#6B6B66]">Material</dt>
+                    <dd class="text-[#141413] text-right font-medium">${escapeHtml(p.material)}</dd>
+                  </div>
+                  <div class="py-3 flex justify-between gap-4">
+                    <dt class="text-[#6B6B66]">Dimensions</dt>
+                    <dd class="text-[#141413] text-right tabular-nums">${escapeHtml(p.dimensions)}</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="pt-4 border-t border-[#E4E4E0] flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="inline-flex items-center justify-between border border-[#E4E4E0] rounded-md bg-[#F7F7F5] px-2 h-11 sm:w-32">
+                  <button type="button" onclick="state.modalQty=Math.max(1,state.modalQty-1);renderProductModal()" class="w-8 h-8 cursor-pointer">-</button>
+                  <span class="text-sm font-medium tabular-nums">${state.modalQty}</span>
+                  <button type="button" onclick="state.modalQty=Math.min(20,state.modalQty+1);renderProductModal()" class="w-8 h-8 cursor-pointer">+</button>
+                </div>
+                <button type="button" ${p.inStock ? '' : 'disabled'} onclick="addToCart('${escapeHtml(p.id)}', state.modalQty);closeProductModal();openCart()"
+                  class="flex-1 h-11 px-5 rounded-md text-sm font-medium ${
+                    p.inStock
+                      ? 'bg-[#141413] text-[#F7F7F5] hover:bg-[#2C2C2A] cursor-pointer'
+                      : 'bg-[#EFEFED] text-[#8A8A84] cursor-not-allowed'
+                  }">${p.inStock ? 'Add to Cart — ' + formatINR(p.price * state.modalQty) : 'Currently Out of Stock'}</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function openCart() {
+        renderCartDrawer();
+        document.getElementById('cart-drawer').classList.remove('hidden');
+      }
+
+      function closeCart() {
+        document.getElementById('cart-drawer').classList.add('hidden');
+      }
+
+      function renderCartDrawer() {
+        const lines = state.cart
+          .map((item) => {
+            const p = state.products.find((prod) => prod.id === item.productId);
+            return p ? { product: p, quantity: item.quantity } : null;
+          })
+          .filter(Boolean);
+
+        const totalCount = lines.reduce((s, l) => s + l.quantity, 0);
+        const subtotal = lines.reduce((s, l) => s + l.product.price * l.quantity, 0);
+
+        const bodyHtml =
+          lines.length === 0
+            ? `<div class="py-16 text-center">
+                <p class="font-display text-base font-medium text-[#141413]">Your bag is currently empty</p>
+                <p class="mt-1.5 text-sm text-[#6B6B66]">Add lighting, bedsheets, or decor pieces to begin your order.</p>
+                <button type="button" onclick="closeCart()" class="mt-6 px-5 py-2.5 bg-[#141413] text-[#F7F7F5] text-sm font-medium rounded-md cursor-pointer">Continue Shopping</button>
+              </div>`
+            : `<ul class="divide-y divide-[#E4E4E0] bg-white border border-[#E4E4E0] rounded-lg px-4">
+                ${lines
+                  .map(
+                    ({ product, quantity }) => `
+                  <li class="py-4 flex gap-4">
+                    <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" class="w-20 h-16 rounded-md object-cover bg-[#EFEFED] border border-[#E4E4E0] shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <div class="flex justify-between gap-2">
+                        <h3 class="text-sm font-semibold text-[#141413] truncate">${escapeHtml(product.name)}</h3>
+                        <button type="button" onclick="updateCartQty('${escapeHtml(product.id)}', 0)" class="text-xs text-[#8A8A84] hover:text-[#B91C1C] cursor-pointer">Remove</button>
+                      </div>
+                      <p class="text-xs text-[#6B6B66] mt-0.5 tabular-nums">${formatINR(product.price)} each</p>
+                      <div class="mt-3 flex items-center justify-between">
+                        <div class="inline-flex items-center border border-[#E4E4E0] rounded-md bg-[#F7F7F5]">
+                          <button type="button" onclick="updateCartQty('${escapeHtml(product.id)}', ${quantity - 1})" class="w-7 h-7 text-xs cursor-pointer">-</button>
+                          <span class="w-7 text-center text-xs font-medium tabular-nums">${quantity}</span>
+                          <button type="button" onclick="updateCartQty('${escapeHtml(product.id)}', ${quantity + 1})" class="w-7 h-7 text-xs cursor-pointer">+</button>
+                        </div>
+                        <span class="text-sm font-medium tabular-nums">${formatINR(product.price * quantity)}</span>
+                      </div>
+                    </div>
+                  </li>`
+                  )
+                  .join('')}
+              </ul>
+              <form id="wa-checkout-form" onsubmit="submitWhatsAppCheckout(event)" class="bg-white border border-[#E4E4E0] rounded-lg p-4 space-y-3">
+                <div class="pb-2 border-b border-[#F0F0EC]">
+                  <h3 class="font-display text-sm font-semibold text-[#141413]">Delivery Details</h3>
+                </div>
+                <input type="text" required placeholder="Full Name" value="${escapeHtml(state.customer.name)}" oninput="state.customer.name=this.value" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md" />
+                <textarea required rows="2" placeholder="Delivery Address" oninput="state.customer.address=this.value" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md resize-none">${escapeHtml(state.customer.address)}</textarea>
+                <div class="grid grid-cols-2 gap-3">
+                  <input type="text" required maxlength="6" placeholder="Pincode (6 digits)" value="${escapeHtml(state.customer.pincode)}" oninput="state.customer.pincode=this.value.replace(/\\D/g,'').slice(0,6);this.value=state.customer.pincode" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md tabular-nums" />
+                  <input type="tel" required placeholder="Phone Number" value="${escapeHtml(state.customer.phone)}" oninput="state.customer.phone=this.value" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md tabular-nums" />
+                </div>
+                <p id="cart-form-error" class="hidden text-xs font-medium text-[#B91C1C]"></p>
+              </form>
+              ${
+                state.checkoutUrl
+                  ? `<div class="bg-white border border-[#2E4F3E]/30 rounded-lg p-4 space-y-2">
+                      <p class="text-sm font-medium text-[#2E4F3E]">WhatsApp order summary prepared</p>
+                      <div class="flex items-center gap-3">
+                        <a id="wa-direct-link" href="${escapeHtml(state.checkoutUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#1F5E3B] text-white text-xs font-medium rounded-md">Open WhatsApp</a>
+                        <button type="button" onclick="state.cart=[];state.checkoutUrl='';saveCart();updateHeaderBagCount();renderCartDrawer()" class="text-xs underline cursor-pointer">Clear Bag</button>
+                      </div>
+                    </div>`
+                  : ''
+              }`;
+
+        document.getElementById('cart-drawer-panel').innerHTML = `
+          <div class="px-6 py-4 bg-white border-b border-[#E4E4E0] flex items-center justify-between">
+            <h2 class="font-display text-lg font-semibold text-[#141413]">Your Bag <span class="tabular-nums text-[#6B6B66] font-normal">(${totalCount})</span></h2>
+            <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-md text-[#52524E] hover:bg-[#EFEFED] cursor-pointer">&times;</button>
+          </div>
+          <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">${bodyHtml}</div>
+          ${
+            lines.length > 0
+              ? `<div class="px-6 py-4 bg-white border-t border-[#E4E4E0] space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm text-[#52524E]">Subtotal (INR)</span>
+                    <span class="font-display text-lg font-semibold tabular-nums">${formatINR(subtotal)}</span>
+                  </div>
+                  <button type="submit" form="wa-checkout-form" class="w-full h-11 bg-[#141413] text-[#F7F7F5] text-sm font-medium rounded-md hover:bg-[#2C2C2A] cursor-pointer">
+                    Checkout via WhatsApp
+                  </button>
+                </div>`
+              : ''
+          }`;
+      }
+
+      function submitWhatsAppCheckout(e) {
+        e.preventDefault();
+        const errEl = document.getElementById('cart-form-error');
+        if (!/^\d{6}$/.test(state.customer.pincode.trim())) {
+          errEl.textContent = 'Please enter a valid 6-digit pincode.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (state.customer.phone.replace(/\D/g, '').length < 10) {
+          errEl.textContent = 'Please enter a valid 10-digit phone number.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const lines = state.cart
+          .map((item) => {
+            const p = state.products.find((prod) => prod.id === item.productId);
+            return p ? { product: p, quantity: item.quantity } : null;
+          })
+          .filter(Boolean);
+        const subtotal = lines.reduce((s, l) => s + l.product.price * l.quantity, 0);
+
+        const itemLines = lines
+          .map(
+            ({ product, quantity }, idx) =>
+              `${idx + 1}. ${product.name} × ${quantity} — ${formatINR(product.price * quantity)} (${formatINR(product.price)} each)`
+          )
+          .join('\n');
+
+        const msg = [
+          'Hello groommyroom.store,',
+          '',
+          'I would like to place an order:',
+          '',
+          '*Order Summary*',
+          itemLines,
+          '',
+          `*Total Amount:* ${formatINR(subtotal)}`,
+          '',
+          '*Delivery Details*',
+          `Name: ${state.customer.name.trim()}`,
+          `Address: ${state.customer.address.trim()}`,
+          `Pincode: ${state.customer.pincode.trim()}`,
+          `Phone: ${state.customer.phone.trim()}`,
+        ].join('\n');
+
+        const target = sanitizePhone(state.settings.whatsappNumber);
+        state.checkoutUrl = `https://wa.me/${target}?text=${encodeURIComponent(msg)}`;
+        renderCartDrawer();
+        setTimeout(() => document.getElementById('wa-direct-link')?.click(), 30);
+      }
+
+      function renderAdmin() {
+        const adminEl = document.getElementById('admin-view');
+        if (!state.isAdminAuth) {
+          adminEl.innerHTML = `
+            <section class="min-h-[calc(100vh-14rem)] flex items-center justify-center px-4 py-16">
+              <div class="w-full max-w-md bg-white border border-[#E4E4E0] rounded-lg p-8">
+                <button type="button" onclick="navigateStore()" class="text-xs font-medium text-[#6B6B66] hover:text-[#141413] mb-6 cursor-pointer">&larr; Back to storefront</button>
+                <h1 class="font-display text-xl font-semibold text-[#141413]">Store Owner Sign In</h1>
+                <p class="text-xs text-[#6B6B66] mt-1">Protected catalog and settings management</p>
+                <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
+                  <div>
+                    <label class="block text-xs font-medium text-[#52524E] mb-1.5">Admin Password</label>
+                    <input id="admin-pwd-input" type="password" required placeholder="Enter owner password" class="w-full px-3.5 py-2.5 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md" />
+                  </div>
+                  <p id="admin-login-error" class="hidden text-xs font-medium text-[#B91C1C]"></p>
+                  <button type="submit" class="w-full h-11 bg-[#141413] text-[#F7F7F5] text-sm font-medium rounded-md hover:bg-[#2C2C2A] cursor-pointer">Unlock Admin Panel</button>
+                </form>
+              </div>
+            </section>`;
+          return;
+        }
+
+        adminEl.innerHTML = `
+          <section class="max-w-[1280px] mx-auto px-4 sm:px-8 py-10 lg:py-14">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4E4E0]">
+              <div>
+                <button type="button" onclick="navigateStore()" class="text-xs font-medium text-[#6B6B66] hover:text-[#141413] mb-2 cursor-pointer">&larr; View Live Storefront</button>
+                <h1 class="font-display text-2xl sm:text-3xl font-semibold text-[#141413]">Admin Workspace</h1>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="inline-flex p-1 bg-[#EFEFED] rounded-md border border-[#E4E4E0]">
+                  <button type="button" onclick="state.adminTab='products';renderAdmin()" class="px-3.5 py-1.5 text-xs font-medium rounded-sm cursor-pointer ${state.adminTab === 'products' ? 'bg-white text-[#141413]' : 'text-[#52524E]'}">Products (${state.products.length})</button>
+                  <button type="button" onclick="state.adminTab='settings';renderAdmin()" class="px-3.5 py-1.5 text-xs font-medium rounded-sm cursor-pointer ${state.adminTab === 'settings' ? 'bg-white text-[#141413]' : 'text-[#52524E]'}">Store Settings</button>
+                </div>
+                <button type="button" onclick="state.isAdminAuth=false;sessionStorage.removeItem('${STORAGE_KEYS.adminAuth}');renderAdmin()" class="px-3.5 py-2 text-xs font-medium bg-white border border-[#E4E4E0] rounded-md cursor-pointer">Lock</button>
+              </div>
+            </div>
+
+            ${
+              state.adminTab === 'products'
+                ? `<div class="mt-8">
+                    <div class="flex items-center justify-between mb-6">
+                      <h2 class="font-display text-lg font-semibold">Product Catalog</h2>
+                      <button type="button" onclick="openAdminProductModal()" class="px-4 py-2.5 bg-[#141413] text-[#F7F7F5] text-sm font-medium rounded-md cursor-pointer">+ Add Product</button>
+                    </div>
+                    <div class="bg-white border border-[#E4E4E0] rounded-lg overflow-x-auto">
+                      <table class="w-full text-left border-collapse">
+                        <thead>
+                          <tr class="border-b border-[#E4E4E0] bg-[#F7F7F5] text-xs font-medium text-[#6B6B66]">
+                            <th class="py-3.5 px-4">Product</th>
+                            <th class="py-3.5 px-4">Category</th>
+                            <th class="py-3.5 px-4">Price</th>
+                            <th class="py-3.5 px-4">Stock</th>
+                            <th class="py-3.5 px-4 text-right">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#E4E4E0] text-sm">
+                          ${state.products
+                            .map(
+                              (p) => `
+                            <tr>
+                              <td class="py-3.5 px-4 font-medium">${escapeHtml(p.name)}</td>
+                              <td class="py-3.5 px-4 text-[#52524E]">${escapeHtml(p.category)}</td>
+                              <td class="py-3.5 px-4 tabular-nums">${formatINR(p.price)}</td>
+                              <td class="py-3.5 px-4">
+                                <button type="button" onclick="toggleStock('${escapeHtml(p.id)}')" class="text-xs underline cursor-pointer">${p.inStock ? 'In Stock' : 'Out of Stock'}</button>
+                              </td>
+                              <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-2">
+                                <button type="button" onclick="openAdminProductModal('${escapeHtml(p.id)}')" class="px-2.5 py-1 text-xs border border-[#E4E4E0] rounded-sm cursor-pointer">Edit</button>
+                                <button type="button" onclick="deleteProduct('${escapeHtml(p.id)}')" class="px-2.5 py-1 text-xs text-[#B91C1C] border border-[#E4E4E0] rounded-sm cursor-pointer">Delete</button>
+                              </td>
+                            </tr>`
+                            )
+                            .join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>`
+                : `<div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <form onsubmit="saveWhatsAppSetting(event)" class="bg-white border border-[#E4E4E0] rounded-lg p-6 space-y-4">
+                      <h2 class="font-display text-lg font-semibold">WhatsApp Checkout Number</h2>
+                      <input id="settings-wa-input" type="text" required value="${escapeHtml(state.settings.whatsappNumber)}" class="w-full px-3.5 py-2.5 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md tabular-nums" />
+                      <button type="submit" class="px-4 py-2.5 bg-[#141413] text-[#F7F7F5] text-sm font-medium rounded-md cursor-pointer">Save WhatsApp Number</button>
+                    </form>
+                    <form onsubmit="changeAdminPassword(event)" class="bg-white border border-[#E4E4E0] rounded-lg p-6 space-y-4">
+                      <h2 class="font-display text-lg font-semibold">Change Admin Password</h2>
+                      <input id="pwd-curr" type="password" required placeholder="Current Password" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md" />
+                      <input id="pwd-new" type="password" required minlength="6" placeholder="New Password (min 6 chars)" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md" />
+                      <p id="pwd-msg" class="hidden text-xs font-medium"></p>
+                      <button type="submit" class="px-4 py-2.5 border border-[#141413] text-sm font-medium rounded-md cursor-pointer">Update Password</button>
+                    </form>
+                  </div>`
+            }
+          </section>`;
+      }
+
+      async function handleAdminLogin(e) {
+        e.preventDefault();
+        const entered = document.getElementById('admin-pwd-input').value;
+        const hash = await hashPassword(entered);
+        if (hash === state.settings.adminPasswordHash) {
+          state.isAdminAuth = true;
+          sessionStorage.setItem(STORAGE_KEYS.adminAuth, '1');
+          renderAdmin();
+        } else {
+          const err = document.getElementById('admin-login-error');
+          err.textContent = 'Incorrect password.';
+          err.classList.remove('hidden');
+        }
+      }
+
+      function toggleStock(id) {
+        state.products = state.products.map((p) => (p.id === id ? { ...p, inStock: !p.inStock } : p));
+        saveProducts();
+        renderAdmin();
+      }
+
+      function deleteProduct(id) {
+        state.products = state.products.filter((p) => p.id !== id);
+        state.cart = state.cart.filter((c) => c.productId !== id);
+        saveProducts();
+        saveCart();
+        updateHeaderBagCount();
+        renderAdmin();
+      }
+
+      function openAdminProductModal(productId = null) {
+        const existing = productId ? state.products.find((p) => p.id === productId) : null;
+        state.editingProductId = productId;
+        state.uploadedImageData = existing ? existing.image : '';
+
+        document.getElementById('admin-product-modal-body').innerHTML = `
+          <div class="px-6 py-4 border-b border-[#E4E4E0] flex items-center justify-between">
+            <h2 class="font-display text-lg font-semibold">${existing ? 'Edit Product' : 'Add Product'}</h2>
+            <button type="button" onclick="closeAdminProductModal()" class="cursor-pointer">&times;</button>
+          </div>
+          <form onsubmit="saveAdminProduct(event)" class="p-6 space-y-4">
+            <input id="adm-name" type="text" required placeholder="Product Name" value="${escapeHtml(existing?.name || '')}" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md" />
+            <div class="grid grid-cols-2 gap-3">
+              <input id="adm-price" type="number" required min="1" placeholder="Price in INR" value="${existing ? existing.price : ''}" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md tabular-nums" />
+              <select id="adm-cat" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md">
+                ${CATEGORIES.map(
+                  (c) => `<option value="${c}" ${existing?.category === c ? 'selected' : ''}>${c}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <input id="adm-img-url" type="text" placeholder="Image URL (or upload below)" value="${escapeHtml(existing?.image || '')}" oninput="state.uploadedImageData=this.value" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md" />
+            <input type="file" accept="image/*" onchange="handleLocalImageSelect(event)" class="block text-xs" />
+            <textarea id="adm-desc" rows="3" required placeholder="Product Description" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md">${escapeHtml(existing?.description || '')}</textarea>
+            <div class="grid grid-cols-2 gap-3">
+              <input id="adm-mat" type="text" placeholder="Material" value="${escapeHtml(existing?.material || '')}" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md" />
+              <input id="adm-dim" type="text" placeholder="Dimensions" value="${escapeHtml(existing?.dimensions || '')}" class="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#E4E4E0] rounded-md" />
+            </div>
+            <label class="inline-flex items-center gap-2 text-sm">
+              <input id="adm-stock" type="checkbox" ${existing?.inStock ?? true ? 'checked' : ''} />
+              <span>In Stock</span>
+            </label>
+            <div class="flex justify-end gap-3 pt-3 border-t border-[#E4E4E0]">
+              <button type="button" onclick="closeAdminProductModal()" class="px-4 py-2 text-sm cursor-pointer">Cancel</button>
+              <button type="submit" class="px-5 py-2 bg-[#141413] text-[#F7F7F5] text-sm font-medium rounded-md cursor-pointer">Save</button>
+            </div>
+          </form>`;
+        document.getElementById('admin-product-modal').classList.remove('hidden');
+      }
+
+      function closeAdminProductModal() {
+        document.getElementById('admin-product-modal').classList.add('hidden');
+      }
+
+      function handleLocalImageSelect(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.uploadedImageData = reader.result;
+          document.getElementById('adm-img-url').value = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function saveAdminProduct(e) {
+        e.preventDefault();
+        const name = document.getElementById('adm-name').value.trim();
+        const price = Math.round(Number(document.getElementById('adm-price').value));
+        const category = document.getElementById('adm-cat').value;
+        const image =
+          document.getElementById('adm-img-url').value.trim() ||
+          makeStudioArt(name, '#EFEFED', '#DFDDD6', '');
+        const description = document.getElementById('adm-desc').value.trim();
+        const material = document.getElementById('adm-mat').value.trim() || 'Curated finish';
+        const dimensions = document.getElementById('adm-dim').value.trim() || 'Standard proportion';
+        const inStock = document.getElementById('adm-stock').checked;
+
+        if (state.editingProductId) {
+          state.products = state.products.map((p) =>
+            p.id === state.editingProductId
+              ? { ...p, name, price, category, image, description, material, dimensions, inStock }
+              : p
+          );
+        } else {
+          state.products.unshift({
+            id: 'gmr-' + Date.now(),
+            name,
+            price,
+            category,
+            image,
+            description,
+            material,
+            dimensions,
+            inStock,
+          });
+        }
+        saveProducts();
+        closeAdminProductModal();
+        renderAdmin();
+      }
+
+      function saveWhatsAppSetting(e) {
+        e.preventDefault();
+        state.settings.whatsappNumber = sanitizePhone(
+          document.getElementById('settings-wa-input').value
+        );
+        saveSettings();
+        renderAdmin();
+      }
+
+      async function changeAdminPassword(e) {
+        e.preventDefault();
+        const currHash = await hashPassword(document.getElementById('pwd-curr').value);
+        const msgEl = document.getElementById('pwd-msg');
+        if (currHash !== state.settings.adminPasswordHash) {
+          msgEl.textContent = 'Current password is incorrect.';
+          msgEl.className = 'text-xs font-medium text-[#B91C1C]';
+          return;
+        }
+        state.settings.adminPasswordHash = await hashPassword(
+          document.getElementById('pwd-new').value
+        );
+        saveSettings();
+        msgEl.textContent = 'Password updated.';
+        msgEl.className = 'text-xs font-medium text-[#2E4F3E]';
+      }
+
+      initApp();
+    </script>
+  </body>
+</html>
